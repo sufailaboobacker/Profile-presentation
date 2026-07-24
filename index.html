@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Screen Presentation | Profile</title>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Full Screen Presentation Container -->
+  <div class="presentation-container" id="presentationContainer">
+
+    <!-- Top Floating Header Bar (Auto-hides in Presentation) -->
+    <header class="floating-header" id="floatingHeader">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-desktop"></i>
+        </div>
+        <div class="brand-text">
+          <h1>Profile Presentation</h1>
+          <span class="subtitle">Full Screen Mode</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="page-badge">
+          Page <span id="currentPageNum">01</span> / <span id="totalPagesNum">19</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Presentation Mode Primary Toggle -->
+        <button class="primary-btn" id="btnPresentation" title="Start Presentation (Space)">
+          <i class="fa-solid fa-play" id="presentationIcon"></i>
+          <span id="presentationText">Start Presentation</span>
+        </button>
+
+        <!-- Fullscreen Mode Toggle -->
+        <button class="icon-btn" id="btnFullscreen" title="Full Screen Mode (F)">
+          <i class="fa-solid fa-expand" id="fullscreenIcon"></i>
+          <span>Full Screen</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Slide Timer Progress Bar (Active during presentation) -->
+    <div class="presentation-progress-bar" id="presentationProgressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Main Full Screen Page Viewport -->
+    <main class="fullscreen-viewport" id="viewport">
+      <div class="page-stack" id="pageStack">
+        <!-- 19 Full Screen Pages with zero stretch -->
+        <div class="page-slide active" data-index="0">
+          <img src="Img/Page 1.jpg" alt="Page 1" class="full-page-img" loading="eager">
+        </div>
+        <div class="page-slide" data-index="1"><img src="Img/Page 2.jpg" alt="Page 2" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="2"><img src="Img/Page 3.jpg" alt="Page 3" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="3"><img src="Img/Page 4.jpg" alt="Page 4" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="4"><img src="Img/Page 5.jpg" alt="Page 5" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="5"><img src="Img/Page 6.jpg" alt="Page 6" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="6"><img src="Img/Page 7.jpg" alt="Page 7" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="7"><img src="Img/Page 8.jpg" alt="Page 8" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="8"><img src="Img/Page 9.jpg" alt="Page 9" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="9"><img src="Img/Page 10.jpg" alt="Page 10" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="10"><img src="Img/Page 11.jpg" alt="Page 11" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="11"><img src="Img/Page 12.jpg" alt="Page 12" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="12"><img src="Img/Page 13.jpg" alt="Page 13" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="13"><img src="Img/Page 14.jpg" alt="Page 14" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="14"><img src="Img/Page 15.jpg" alt="Page 15" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="15"><img src="Img/Page 16.jpg" alt="Page 16" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="16"><img src="Img/Page 17.jpg" alt="Page 17" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="17"><img src="Img/Page 18.jpg" alt="Page 18" class="full-page-img" loading="eager"></div>
+        <div class="page-slide" data-index="18"><img src="Img/Page 19.jpg" alt="Page 19" class="full-page-img" loading="eager"></div>
+      </div>
+
+      <!-- Floating Navigation Arrows -->
+      <button class="nav-arrow nav-prev" id="btnPrev" title="Previous Page (←)">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="nav-arrow nav-next" id="btnNext" title="Next Page (→)">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </main>
+
+    <!-- Bottom Floating Dock (Scrubber & Navigation) -->
+    <footer class="floating-footer" id="floatingFooter">
+      <button class="btn-control" id="btnFirst" title="First Page (Home)">
+        <i class="fa-solid fa-backward-step"></i>
+      </button>
+
+      <div class="scrubber-container">
+        <input type="range" id="pageScrubber" min="0" max="18" value="0" step="1" aria-label="Page Scrubber">
+      </div>
+
+      <button class="btn-control" id="btnLast" title="Last Page (End)">
+        <i class="fa-solid fa-forward-step"></i>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
